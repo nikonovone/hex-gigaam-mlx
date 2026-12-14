@@ -26,7 +26,10 @@ use crate::transcription::models::{
     TranscriptionModelId, TranscriptionSelection, model_path, validate,
 };
 
+mod mlx;
+
 pub struct Parakeet {
+    mlx: Option<mlx::Worker>,
     session: OfflineGgufSession,
     options: RunOptions,
     name: String,
@@ -1307,6 +1310,7 @@ impl Parakeet {
         let session = OfflineGgufSession::new(model)?;
         let weights_bytes = std::fs::metadata(model_path).map_or(0, |meta| meta.len() as usize);
         Ok(Self {
+            mlx: None,
             session,
             options,
             name,
@@ -1319,11 +1323,27 @@ impl Parakeet {
         })
     }
 
+    fn uses_mlx(&self) -> bool {
+        crate::labs::gigaam_mlx()
+            && self
+                .model_id()
+                .is_some_and(|id| id.as_str() == "custom-058bf20a7e3ad218")
+    }
+
     /// Runs a short silent inference. ggml keeps the Metal weights resident
     /// for only three minutes after a run; then macOS may compress or swap
     /// them out, and the next run pays to bring them back. A prewarm pays that
     /// before the audio arrives, and is skipped right after another run.
     pub(crate) fn prewarm(&mut self) -> Result<()> {
+        // Warm the active MLX worker before the first dictation, leaving
+        // GGUF ready for timed requests or an inference failure.
+        if self.uses_mlx() {
+            if mlx::warm(&mut self.mlx) {
+                return Ok(());
+            }
+        } else {
+            self.mlx = None;
+        }
         if self.session.ran_recently() {
             return Ok(());
         }
@@ -1377,6 +1397,13 @@ impl Parakeet {
     /// whole-clip padding; chunks only apply the minimum duration, never
     /// another model-specific trailing context.
     pub fn transcribe(&mut self, samples: &[f32]) -> Result<String> {
+        if self.uses_mlx() {
+            if let Some(text) = mlx::transcribe(&mut self.mlx, samples) {
+                return Ok(text);
+            }
+        } else {
+            self.mlx = None;
+        }
         self.session
             .transcribe_chunked(samples, &self.options, self.max_audio_samples)
     }

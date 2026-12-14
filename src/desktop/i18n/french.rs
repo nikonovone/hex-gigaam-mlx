@@ -79,6 +79,8 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Turn on Apple Intelligence in System Settings", "Activez Apple Intelligence dans Réglages Système"),
     ("Turn on Apple Intelligence in System Settings to write them on this Mac", "Activez Apple Intelligence dans Réglages Système pour les rédiger sur ce Mac"),
     ("Write it as provider/model, such as openai/gpt-5.4-mini. Until then, Hex uses OpenCode's default model", "Écrivez-le sous la forme fournisseur/modèle, par exemple openai/gpt-5.4-mini. En attendant, Hex utilise le modèle par défaut d'OpenCode"),
+    ("GigaAM MLX", "GigaAM MLX"),
+    ("Run GigaAM-Dev dictation on Apple silicon with MLX. Fall back to GGUF on error.", "Dicter avec GigaAM-Dev via MLX sur puce Apple. En cas d’erreur, utiliser GGUF."),
     ("Keep recordings", "Conserver les enregistrements"),
     ("Saved recording", "Enregistrement conservé"),
     ("Copy audio", "Copier l'audio"),

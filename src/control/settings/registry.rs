@@ -679,6 +679,11 @@ pub(super) const KEYS: &[Key] = &[
          with no modifier (macOS); off puts such a shortcut back to its default",
     ),
     key(
+        "labs.gigaam_mlx",
+        Kind::Bool,
+        "Run GigaAM-Dev dictation with the local MLX worker",
+    ),
+    key(
         "labs.keep_recordings",
         Kind::Bool,
         "Labs: dictations saved to History keep their audio, so History can transcribe them again with another model; off stops saving, clearing History deletes it",

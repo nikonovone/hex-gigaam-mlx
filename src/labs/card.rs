@@ -53,6 +53,7 @@ impl Feature {
             Self::PickerDownloaded => "Downloaded models only",
             Self::SectionKeyAlone => "§ key alone",
             Self::MicrophoneKeyAlone => "Microphone key alone",
+            Self::GigaamMlx => "GigaAM MLX",
             Self::KeepRecordings => "Keep recordings",
             Self::Appearance => "Appearance",
             Self::HideMenuBarIcon => "Hide menu bar icon",
@@ -262,6 +263,7 @@ impl Feature {
             Self::MicrophoneKeyAlone => {
                 "Use the mic key in F5's spot on Mac laptops as a shortcut. Once set, only Hex gets it."
             }
+            Self::GigaamMlx => "Run GigaAM-Dev dictation on Apple silicon with MLX. Fall back to GGUF on error.",
             Self::KeepRecordings => {
                 "Keep the audio of your dictations in History, so you can turn them into text again with another speech model"
             }

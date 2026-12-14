@@ -251,6 +251,7 @@ pub struct LabsSettings {
     /// The microphone (dictation) key in a laptop keyboard's top row may be
     /// a shortcut on its own (macOS, issue 181).
     pub microphone_key: bool,
+    pub gigaam_mlx: bool,
     /// Dictations saved to History keep their audio, for Transcribe again (issue 1032).
     pub keep_recordings: bool,
     /// A kept recording may be copied from History and the menu bar or tray
@@ -695,6 +696,7 @@ impl Default for LabsSettings {
             picker_downloaded: false,
             section_key_alone: false,
             microphone_key: false,
+            gigaam_mlx: false,
             keep_recordings: false,
             copy_dictation_audio: false,
             hide_menu_bar_icon: false,

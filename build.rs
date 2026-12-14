@@ -425,6 +425,7 @@ fn compile_swift_bridge(
     };
     println!("cargo:rerun-if-changed={}", source.display());
     let mut swift = Command::new("xcrun");
+    println!("cargo:rerun-if-env-changed=HEX_CLT_BUILD");
     swift.args([
         "swiftc",
         "-parse-as-library",
@@ -436,6 +437,9 @@ fn compile_swift_bridge(
     swift
         .arg(String::from_utf8_lossy(&sdk.stdout).trim())
         .args(["-target", target]);
+    if std::env::var_os("HEX_CLT_BUILD").is_some() {
+        swift.args(["-D", "HEX_CLT_BUILD"]);
+    }
     for framework in without_autolink {
         swift.args([
             "-Xfrontend",

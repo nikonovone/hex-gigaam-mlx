@@ -58,6 +58,7 @@ pub(super) fn row_key(lab: super::Lab) -> &'static str {
         Feature::PickerDownloaded => "lab-picker-downloaded",
         Feature::SectionKeyAlone => "lab-section-key",
         Feature::MicrophoneKeyAlone => "lab-microphone-key",
+        Feature::GigaamMlx => "lab-gigaam-mlx",
         Feature::KeepRecordings => "lab-keep-recordings",
         Feature::CopyDictationAudio => "lab-copy-dictation-audio",
         Feature::KeepCancelledWords => "lab-keep-cancelled-words",

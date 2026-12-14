@@ -77,6 +77,8 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Turn on Apple Intelligence in System Settings", "Sistem Ayarları'nda Apple Intelligence'ı açın"),
     ("Turn on Apple Intelligence in System Settings to write them on this Mac", "Bunları bu Mac'te yazmak için Sistem Ayarları'nda Apple Intelligence'ı açın"),
     ("Write it as provider/model, such as openai/gpt-5.4-mini. Until then, Hex uses OpenCode's default model", "sağlayıcı/model biçiminde yazın, örneğin openai/gpt-5.4-mini. O zamana kadar Hex, OpenCode'un varsayılan modelini kullanır"),
+    ("GigaAM MLX", "GigaAM MLX"),
+    ("Run GigaAM-Dev dictation on Apple silicon with MLX. Fall back to GGUF on error.", "Apple Silicon üzerinde GigaAM-Dev ile dikte için MLX kullan. Hata olursa GGUF kullan."),
     ("Keep recordings", "Kayıtları sakla"),
     ("Saved recording", "Kaydedilen kayıt"),
     ("Copy audio", "Sesi kopyala"),

@@ -1,4 +1,17 @@
-# Hex
+# Hex + GigaAM-Dev MLX Q8
+
+Локальная диктовка на русском с IT-терминами для Mac на Apple Silicon.
+Независимый форк [Hex 3.8.1](https://github.com/anomalyco/hex/tree/v3.8.1).
+IT-дообучение выполнил [alesha-pro](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF).
+Форк добавляет нативный движок на MLX C++ и Metal с автоматическим возвратом к GGUF.
+
+**[Как собрать и запустить](macos/gigaam-mlx/README.md)** · [Веса MLX Q8](https://huggingface.co/nikonovone/GigaAM-Dev-MLX-Q8)
+
+На M4 медиана для десяти синтетических фраз составила 39,9 мс с MLX и 60,1 мс с GGUF.
+Подробнее о замерах и совместимости — в инструкции.
+Ссылки на готовые установщики ниже ведут к оригинальному Hex без этого расширения.
+
+## Original Hex README
 
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="https://opencode.ai/brand/badges/opencode-built-with-g-dark-20.svg"><img alt="Built with OpenCode" src="https://opencode.ai/brand/badges/opencode-built-with-g-light-20.svg" height="20" /></picture></a>
 

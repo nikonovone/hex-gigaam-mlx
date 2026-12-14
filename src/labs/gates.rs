@@ -4,6 +4,11 @@
 
 use super::*;
 
+#[cfg(target_os = "macos")]
+pub fn gigaam_mlx() -> bool {
+    feature_on(Feature::GigaamMlx)
+}
+
 /// Live text: provisional words beside the HUD (read as each dictation starts).
 pub fn live_text() -> bool {
     feature_on(Feature::LiveText)

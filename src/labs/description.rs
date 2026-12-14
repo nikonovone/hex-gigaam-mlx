@@ -137,6 +137,7 @@ impl Feature {
             Self::MicrophoneKeyAlone => {
                 "Use the mic key in F5's spot on a Mac laptop keyboard as a shortcut; once set, Hex takes the key from other apps. If macOS's own Dictation still opens, change macOS's dictation shortcut in System Settings › Keyboard › Dictation."
             }
+            Self::GigaamMlx => "Run GigaAM-Dev dictation on Apple silicon with MLX. Fall back to GGUF on error.",
             Self::KeepRecordings => {
                 "Keep the audio of your dictations in History, so you can turn them into text again with another speech model"
             }
