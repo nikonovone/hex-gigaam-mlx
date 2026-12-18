@@ -226,6 +226,7 @@ pub(crate) struct OutputProcess {
 pub(crate) fn is_hex_bundle(bundle_id: &str) -> bool {
     let bundle_id = bundle_id.to_ascii_lowercase();
     bundle_id == "anomaly.hex"
+        || bundle_id == crate::app_paths::GIGAAM_BUNDLE_ID
         || bundle_id == "anomaly.hex.test"
         || crate::desktop::onboarding::LEGACY_MAC_BUNDLE_IDS
             .iter()

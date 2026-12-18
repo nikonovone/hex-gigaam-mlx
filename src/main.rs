@@ -54,6 +54,8 @@ mod dictation;
 mod durable;
 #[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
 mod feedback;
+#[cfg(target_os = "macos")]
+mod gigaam_setup;
 mod history;
 #[cfg(target_os = "macos")]
 mod keyboard;
@@ -224,6 +226,11 @@ fn main() -> Result<()> {
     });
     match command {
         Command::App { hidden, device, .. } => open_app(event_path, device, hidden),
+        Command::SetupGigaam => {
+            let _instance = desktop::instance::acquire("listener")?;
+            keyboard::initialize_layout()?;
+            gigaam_setup::prepare()
+        }
         Command::Listen { device } => {
             let _instance = desktop::instance::acquire("listener")?;
             labs::log_launch();

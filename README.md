@@ -1,17 +1,35 @@
-# Hex + GigaAM-Dev MLX Q8
+# Hex
 
-Локальная диктовка на русском с IT-терминами для Mac на Apple Silicon.
-Независимый форк [Hex 3.8.1](https://github.com/anomalyco/hex/tree/v3.8.1).
-IT-дообучение выполнил [alesha-pro](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF).
-Форк добавляет нативный движок на MLX C++ и Metal с автоматическим возвратом к GGUF.
+Локальная диктовка на русском для **Mac с Apple Silicon и macOS 15+**.
+Зажмите правый ⌘, продиктуйте фразу и отпустите клавишу. Hex вставит текст в активное поле.
 
-**[Как собрать и запустить](macos/gigaam-mlx/README.md)** · [Веса MLX Q8](https://huggingface.co/nikonovone/GigaAM-Dev-MLX-Q8)
+**[Скачать Hex для Mac](https://github.com/nikonovone/hex-gigaam-mlx/releases/download/v3.8.1-mlx.1/Hex-3.8.1-mlx.1-arm64.dmg)** · [Релиз и SHA-256](https://github.com/nikonovone/hex-gigaam-mlx/releases/tag/v3.8.1-mlx.1)
 
-На M4 медиана для десяти синтетических фраз составила 39,9 мс с MLX и 60,1 мс с GGUF.
-Подробнее о замерах и совместимости — в инструкции.
-Ссылки на готовые установщики ниже ведут к оригинальному Hex без этого расширения.
+## Установка
 
-## Original Hex README
+1. Откройте DMG и перетащите **Hex.app** в «Программы».
+   Если там уже есть оригинальный Hex, сохраните форк в `~/Applications`, чтобы оставить обе версии.
+2. Запустите скопированный Hex. Разрешите доступ к микрофону и универсальному доступу.
+3. Откройте текстовое поле и попробуйте диктовку правым ⌘.
+
+Модель GigaAM-Dev, детектор речи Silero VAD и движок MLX входят в образ.
+После скачивания установка и диктовка работают без сети. Сборка подписана локально
+(ad hoc) без нотариального заверения Apple. macOS может заблокировать первый запуск.
+
+## О форке
+
+Независимая сборка [Hex 3.8.1](https://github.com/anomalyco/hex/tree/v3.8.1).
+Дообучение на IT-терминах выполнил [alesha-pro](https://huggingface.co/alesha-pro/GigaAM-Dev-GGUF).
+В форке распознавание работает на MLX C++ и Metal с исходными весами Q8.
+Для временных меток и на случай ошибки MLX доступен GGUF.
+
+На M4 медиана задержки локального API после прогрева составила 39,9 мс с MLX
+и 60,1 мс с GGUF на десяти синтетических фразах.
+
+[Сборка, совместимость и замеры](macos/gigaam-mlx/README.md) · [Веса MLX Q8](https://huggingface.co/nikonovone/GigaAM-Dev-MLX-Q8) · [Лицензии](macos/gigaam-mlx/licenses)
+
+<details>
+<summary>Документация оригинального Hex. Ссылки ниже ведут к сборкам без GigaAM MLX.</summary>
 
 <a href="https://opencode.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="https://opencode.ai/brand/badges/opencode-built-with-g-dark-20.svg"><img alt="Built with OpenCode" src="https://opencode.ai/brand/badges/opencode-built-with-g-light-20.svg" height="20" /></picture></a>
 
@@ -153,3 +171,5 @@ Diagnoses, redacted logs, or diff snippets are welcome in the issue; if your
 analysis shapes the fix, we credit you in the pull request that lands it.
 
 MIT licensed.
+
+</details>

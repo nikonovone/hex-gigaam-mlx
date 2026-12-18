@@ -39,6 +39,9 @@ pub(super) enum Command {
         #[arg(last = true)]
         rune_args: Vec<String>,
     },
+    /// Provision a fresh profile without opening the GUI (bundle verification).
+    #[command(hide = true)]
+    SetupGigaam,
     /// Listen and transcribe until interrupted.
     Listen {
         /// Capture from this microphone instead of the saved one or the system default.

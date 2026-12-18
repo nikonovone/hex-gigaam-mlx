@@ -18,6 +18,24 @@ pub fn is_macos_test_build() -> bool {
     cfg!(target_os = "macos") && option_env!("HEX_TEST_BUILD") == Some("1")
 }
 
+/// The standalone GigaAM bundle keeps the public Hex name but isolates its
+/// models, preferences, shortcuts and URL scheme from other installations.
+pub fn is_gigaam_build() -> bool {
+    cfg!(target_os = "macos") && option_env!("HEX_GIGAAM_BUILD") == Some("1")
+}
+
+pub const GIGAAM_BUNDLE_ID: &str = "io.github.nikonovone.hex";
+pub const GIGAAM_PROFILE: &str = "hex-mlx";
+
+#[cfg(target_os = "macos")]
+pub fn macos_bundle_id() -> &'static str {
+    if is_gigaam_build() {
+        GIGAAM_BUNDLE_ID
+    } else {
+        crate::desktop::onboarding::default_mac_bundle_id(option_env!("HEX_TEST_BUILD"))
+    }
+}
+
 /// The name menus show, so a test build running beside Hex reads as itself.
 #[cfg(target_os = "macos")]
 pub fn app_name() -> &'static str {
@@ -34,7 +52,9 @@ pub fn support_dir() -> Result<PathBuf> {
     }
     let data =
         dirs::data_dir().ok_or_else(|| eyre!("application data directory is unavailable"))?;
-    let folder = if is_macos_test_build() {
+    let folder = if is_gigaam_build() {
+        GIGAAM_PROFILE
+    } else if is_macos_test_build() {
         "hex-test"
     } else {
         "hex"
@@ -206,9 +226,12 @@ pub fn personal_commands_workspace() -> Result<PathBuf> {
     user_config_dir()
 }
 
-/// The per-user config folder holding `hex.config.ts` on every OS: `~/.config/hex`, or `~/.config/hex-test` for `Hex Test.app`.
+/// The per-user config folder holding `hex.config.ts` for this build.
 fn user_config_dir() -> Result<PathBuf> {
     let home = home_dir().ok_or_else(|| eyre!("home directory is unavailable"))?;
+    if is_gigaam_build() {
+        return Ok(home.join(".config").join(GIGAAM_PROFILE));
+    }
     Ok(user_config_dir_in(&home, is_macos_test_build()))
 }
 

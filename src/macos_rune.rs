@@ -328,6 +328,9 @@ pub fn run(shutdown: &'static AtomicBool, listener: ListenerConfig, hidden: bool
     // A Hex.app nobody has linked puts `hex` on PATH for agents, on a thread
     // of its own; any other launch leaves PATH alone.
     crate::agent_install::cli::auto_install_for_app_bundle();
+    if let Err(error) = crate::gigaam_setup::prepare() {
+        tracing::warn!(%error, "bundled GigaAM setup failed, continuing with standard onboarding");
+    }
     // Never a silent launch failure: invalid settings start with defaults
     // and the window says why (#744).
     let launch = AppSettings::load_for_launch();

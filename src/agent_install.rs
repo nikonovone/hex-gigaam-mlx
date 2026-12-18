@@ -594,6 +594,7 @@ pub(crate) mod cli {
     pub(crate) fn auto_install_for_app_bundle() {
         let env = Environment::current();
         if !is_app_bundle_hex(&env.exe)
+            || crate::app_paths::is_gigaam_build()
             || crate::app_paths::is_macos_test_build()
             || std::env::var_os("HEX_APPLICATION_SUPPORT_DIR").is_some()
         {

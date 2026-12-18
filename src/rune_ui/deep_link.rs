@@ -15,7 +15,9 @@ const MAX_LINK: usize = 2048;
 
 /// The scheme this build registers: a test build's never opens the real Hex.
 pub(crate) fn scheme() -> &'static str {
-    if crate::app_paths::is_macos_test_build() {
+    if crate::app_paths::is_gigaam_build() {
+        crate::app_paths::GIGAAM_PROFILE
+    } else if crate::app_paths::is_macos_test_build() {
         "hex-test"
     } else {
         "hex"

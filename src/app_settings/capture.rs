@@ -95,7 +95,8 @@ impl CaptureRouting {
         if cfg!(test) {
             return self.0.clone();
         }
-        let legacy = (!crate::app_paths::is_macos_test_build()
+        let legacy = (!crate::app_paths::is_gigaam_build()
+            && !crate::app_paths::is_macos_test_build()
             && std::env::var_os("HEX_APPLICATION_SUPPORT_DIR").is_none())
         .then(scrawl_capture::handoff::default_config_path);
         self.effective_config_with(legacy.as_deref(), |name| std::env::var(name).ok())
@@ -144,6 +145,7 @@ impl CaptureSettings {
         let mut roots = vec![self.captures_dir()];
         if self.folder.is_none()
             && !cfg!(test)
+            && !crate::app_paths::is_gigaam_build()
             && !crate::app_paths::is_macos_test_build()
             && std::env::var_os("HEX_APPLICATION_SUPPORT_DIR").is_none()
         {

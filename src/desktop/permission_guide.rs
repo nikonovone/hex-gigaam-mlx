@@ -10,7 +10,7 @@ use objc2::MainThreadMarker;
 
 use crate::desktop::onboarding::{
     LEGACY_MAC_BUNDLE_IDS, PermissionKind, SettingsFocus, TccResetOutcome, classify_tccutil_reset,
-    default_mac_bundle_id, legacy_tcc_services, own_tcc_services,
+    legacy_tcc_services, own_tcc_services,
 };
 
 unsafe extern "C" {
@@ -146,7 +146,7 @@ pub(crate) fn prompt_accessibility_trust() -> bool {
 }
 
 /// The running `.app` bundle's `CFBundleIdentifier`, or the build's default
-/// Hex identifier (`anomaly.hex` / `anomaly.hex.test`) outside a bundle.
+/// Hex identifier outside a bundle.
 pub(crate) fn running_bundle_id() -> String {
     let mut buf = [0u8; 256];
     let len = unsafe { hex_running_app_bundle_id(buf.as_mut_ptr(), buf.len()) };
@@ -155,7 +155,7 @@ pub(crate) fn running_bundle_id() -> String {
     {
         return id.to_owned();
     }
-    default_mac_bundle_id(option_env!("HEX_TEST_BUILD")).to_owned()
+    crate::app_paths::macos_bundle_id().to_owned()
 }
 
 fn tccutil_allowed() -> bool {
